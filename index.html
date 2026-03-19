@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로젠버그 자아존중감 척도</title>
+  <style>
+    body {
+      font-family: "Malgun Gothic", Arial, sans-serif;
+      background: #f4f6fb;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 40px auto;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 30px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .guide {
+      background: #eef4ff;
+      border-left: 6px solid #3b82f6;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      line-height: 1.8;
+    }
+
+    .question {
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: #fafafa;
+    }
+
+    .question-title {
+      font-weight: bold;
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    .options label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .result {
+      display: none;
+      margin-top: 28px;
+      padding: 22px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      line-height: 1.8;
+    }
+
+    .score {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .level {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #166534;
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .warning {
+      color: #b91c1c;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 15px;
+    }
+
+    table th, table td {
+      border: 1px solid #d1d5db;
+      padding: 10px;
+      text-align: center;
+    }
+
+    table th {
+      background: #f3f4f6;
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        margin: 16px;
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>로젠버그 자아존중감 척도</h1>
+    <div class="subtitle">
+      자기 자신에 대한 전반적인 긍정감과 존중감을 살펴보는 간단한 척도입니다.
+    </div>
+
+    <div class="guide">
+      <strong>응답 방법</strong><br>
+      아래 문항을 읽고 현재 자신의 생각과 가장 가까운 항목을 선택해 주세요.<br>
+      각 문항은 다음과 같이 응답합니다.<br><br>
+      1점 = 전혀 그렇지 않다<br>
+      2점 = 그렇지 않은 편이다<br>
+      3점 = 그런 편이다<br>
+      4점 = 매우 그렇다
+    </div>
+
+    <form id="rseForm">
+      <div class="question">
+        <div class="question-title">1. 나는 나 자신이 적어도 다른 사람들만큼은 가치 있는 사람이라고 느낀다.</div>
+        <div class="options">
+          <label><input type="radio" name="q1" value="1"> 전혀 그렇지 않다</label>
+          <label><input type="radio" name="q1" value="2"> 그렇지 않은 편이다</label>
+          <label><input type="radio" name="q1" value="3"> 그런 편이다</label>
+          <label><input type="radio" name="q1" value="4"> 매우 그렇다</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">2. 나는 여러 가지 좋은 자질을 가지고 있다고 생각한다.</div>
+        <div class="options">
+          <label><input type="radio" name="q2" value="1"> 전혀 그렇지 않다</label>
+          <label><input type="radio" name="q2" value="2"> 그렇지 않은 편이다</label>
+          <label><input type="radio" name="q2" value="3"> 그런 편이다</label>
+          <label><input type="radio" name="q2" value="4"> 매우 그렇다</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">3. 나는 대체로 실패자라고 느끼는 편이다.</div>
+        <div class="options">
+          <label><input type="radio" name="q3" value="1"> 전혀 그렇지 않다</label>
+          <label><input type="radio" name="q3" value="2"> 그렇지 않은 편이다</label>
+          <label><input type="radio" name="q3" value="3"> 그런 편이다</label>
+          <label><input type="radio" name="q3" value="4"> 매우 그렇다</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">4. 나는 다른 사람들만큼 일을 잘 해낼 수 있다고 생각한다.</div>
+        <div class="options">
+          <label><input type="radio" name="q4" value="1"> 전혀 그렇지 않다</label>
+          <label><input type="radio" name="q4" value="2"> 그렇지 않은 편이다</label>
+          <label><input type="radio" name="q4" value="3"> 그런 편이다</label>
+          <label><input type="radio" name="q4" value="4"> 매우 그렇다</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">5. 나는 자랑할 만한 것이 별로 없다고 느낀다.</div>
+        <div class="options">
+          <label><input type="radio" name="q5" value="1"> 전혀 그렇지 않다</label>
+          <label><input type="radio" name="q5" value="2"> 그렇지 않은 편이다</label>
+          <label><input type="radio" name="q5" value="3"> 그런 편이다</label>
+          <label><input type="radio" name="q5" value="4"> 매우 그렇다</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">6. 나는 내 자신에 대해 긍정적인 태도를 가지고 있다.</div>
+        <div class="options">
+          <label><input type="radio" name="q6" value="1"> 전혀 그렇지 않다</label>
+          <label><input type="radio" name="q6" value="2"> 그렇지 않은 편이다</label>
+          <label><input type="radio" name="q6" value="3"> 그런 편이다</label>
+          <label><input type="radio" name="q6" value="4"> 매우 그렇다</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">7. 나는 대체로 나 자신에게 만족한다.</div>
+        <div class="options">
+          <label><input type="radio" name="q7" value="1"> 전혀 그렇지 않다</label>
+          <label><input type="radio" name="q7" value="2"> 그렇지 않은 편이다</label>
+          <label><input type="radio" name="q7" value="3"> 그런 편이다</label>
+          <label><input type="radio" name="q7" value="4"> 매우 그렇다</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">8. 나는 내 자신을 좀 더 존중할 수 있었으면 좋겠다고 느낀다.</div>
+        <div class="options">
+          <label><input type="radio" name="q8" value="1"> 전혀 그렇지 않다</label>
+          <label><input type="radio" name="q8" value="2"> 그렇지 않은 편이다</label>
+          <label><input type="radio" name="q8" value="3"> 그런 편이다</label>
+          <label><input type="radio" name="q8" value="4"> 매우 그렇다</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">9. 나는 때때로 내가 정말 쓸모없는 사람이라고 느낀다.</div>
+        <div class="options">
+          <label><input type="radio" name="q9" value="1"> 전혀 그렇지 않다</label>
+          <label><input type="radio" name="q9" value="2"> 그렇지 않은 편이다</label>
+          <label><input type="radio" name="q9" value="3"> 그런 편이다</label>
+          <label><input type="radio" name="q9" value="4"> 매우 그렇다</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-title">10. 나는 때때로 내가 전혀 좋은 사람이 아니라고 생각한다.</div>
+        <div class="options">
+          <label><input type="radio" name="q10" value="1"> 전혀 그렇지 않다</label>
+          <label><input type="radio" name="q10" value="2"> 그렇지 않은 편이다</label>
+          <label><input type="radio" name="q10" value="3"> 그런 편이다</label>
+          <label><input type="radio" name="q10" value="4"> 매우 그렇다</label>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="button" class="btn-primary" onclick="calculateRSE()">평가하기</button>
+        <button type="reset" class="btn-secondary" onclick="resetResult()">다시 작성하기</button>
+      </div>
+    </form>
+
+    <div id="resultBox" class="result">
+      <div class="score" id="scoreText"></div>
+      <div class="level" id="levelText"></div>
+      <div id="detailText"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>총점</th>
+            <th>해석</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>10 ~ 20점</td>
+            <td>자아존중감이 낮은 편</td>
+          </tr>
+          <tr>
+            <td>21 ~ 30점</td>
+            <td>보통 수준</td>
+          </tr>
+          <tr>
+            <td>31 ~ 40점</td>
+            <td>자아존중감이 높은 편</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        ※ 채점 방법: 1, 2, 4, 6, 7번은 정채점, 3, 5, 8, 9, 10번은 역채점으로 계산했습니다.<br>
+        ※ 본 결과는 자기이해를 위한 참고용이며, 전문적인 심리진단을 대신하지 않습니다.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculateRSE() {
+      const reverseItems = [3, 5, 8, 9, 10];
+      let total = 0;
+
+      for (let i = 1; i <= 10; i++) {
+        const checked = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!checked) {
+          alert(i + "번 문항에 응답해 주세요.");
+          return;
+        }
+
+        let value = parseInt(checked.value, 10);
+
+        if (reverseItems.includes(i)) {
+          value = 5 - value;
+        }
+
+        total += value;
+      }
+
+      let level = "";
+      let detail = "";
+
+      if (total <= 20) {
+        level = "자아존중감이 낮은 편입니다.";
+        detail = "자신의 가치나 강점을 충분히 인정하지 못하고 있을 가능성이 있습니다. 최근의 스트레스, 실패 경험, 관계의 어려움 등이 영향을 줄 수 있습니다. 자신의 강점과 성취를 구체적으로 적어보는 연습이 도움이 됩니다.";
+      } else if (total <= 30) {
+        level = "자아존중감이 보통 수준입니다.";
+        detail = "전반적으로는 자신을 수용하고 있으나, 상황에 따라 자신감이 흔들릴 수 있습니다. 긍정적인 자기평가를 더 자주 언어화하고, 비교보다는 성장에 초점을 맞추는 것이 도움이 됩니다.";
+      } else {
+        level = "자아존중감이 높은 편입니다.";
+        detail = "자신에 대해 비교적 긍정적이고 안정적인 태도를 가지고 있습니다. 자신의 장점을 잘 인식하고 있으며, 실패나 약점이 있어도 자신을 완전히 부정하지 않는 경향이 있습니다.";
+      }
+
+      document.getElementById("scoreText").textContent = `총점: ${total} / 40점`;
+      document.getElementById("levelText").textContent = level;
+      document.getElementById("detailText").textContent = detail;
+      document.getElementById("resultBox").style.display = "block";
+
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+      });
+    }
+
+    function resetResult() {
+      document.getElementById("resultBox").style.display = "none";
+    }
+  </script>
+</body>
+</html>
