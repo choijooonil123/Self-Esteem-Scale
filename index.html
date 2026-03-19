@@ -44,6 +44,31 @@
       line-height: 1.8;
     }
 
+    .input-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+      background: #fafafa;
+    }
+
+    .input-box label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .input-box input[type="text"] {
+      width: 100%;
+      max-width: 320px;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      box-sizing: border-box;
+    }
+
     .question {
       border: 1px solid #e5e7eb;
       border-radius: 14px;
@@ -100,6 +125,13 @@
       line-height: 1.8;
     }
 
+    .name-result {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #1e3a8a;
+    }
+
     .score {
       font-size: 24px;
       font-weight: bold;
@@ -118,12 +150,6 @@
       font-size: 14px;
       color: #555;
       line-height: 1.7;
-    }
-
-    .warning {
-      color: #b91c1c;
-      font-weight: bold;
-      margin-top: 10px;
     }
 
     table {
@@ -164,7 +190,7 @@
 
     <div class="guide">
       <strong>응답 방법</strong><br>
-      아래 문항을 읽고 현재 자신의 생각과 가장 가까운 항목을 선택해 주세요.<br>
+      먼저 이름을 입력한 뒤, 아래 문항을 읽고 현재 자신의 생각과 가장 가까운 항목을 선택해 주세요.<br>
       각 문항은 다음과 같이 응답합니다.<br><br>
       1점 = 전혀 그렇지 않다<br>
       2점 = 그렇지 않은 편이다<br>
@@ -173,6 +199,11 @@
     </div>
 
     <form id="rseForm">
+      <div class="input-box">
+        <label for="userName">이름</label>
+        <input type="text" id="userName" name="userName" placeholder="이름을 입력하세요" />
+      </div>
+
       <div class="question">
         <div class="question-title">1. 나는 나 자신이 적어도 다른 사람들만큼은 가치 있는 사람이라고 느낀다.</div>
         <div class="options">
@@ -280,6 +311,7 @@
     </form>
 
     <div id="resultBox" class="result">
+      <div class="name-result" id="nameText"></div>
       <div class="score" id="scoreText"></div>
       <div class="level" id="levelText"></div>
       <div id="detailText"></div>
@@ -316,8 +348,15 @@
 
   <script>
     function calculateRSE() {
+      const name = document.getElementById("userName").value.trim();
       const reverseItems = [3, 5, 8, 9, 10];
       let total = 0;
+
+      if (name === "") {
+        alert("이름을 입력해 주세요.");
+        document.getElementById("userName").focus();
+        return;
+      }
 
       for (let i = 1; i <= 10; i++) {
         const checked = document.querySelector(`input[name="q${i}"]:checked`);
@@ -349,6 +388,7 @@
         detail = "자신에 대해 비교적 긍정적이고 안정적인 태도를 가지고 있습니다. 자신의 장점을 잘 인식하고 있으며, 실패나 약점이 있어도 자신을 완전히 부정하지 않는 경향이 있습니다.";
       }
 
+      document.getElementById("nameText").textContent = "이름: " + name;
       document.getElementById("scoreText").textContent = `총점: ${total} / 40점`;
       document.getElementById("levelText").textContent = level;
       document.getElementById("detailText").textContent = detail;
